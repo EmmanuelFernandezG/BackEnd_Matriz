@@ -53,16 +53,25 @@ public class Formato_Trial_Modelo {
     private String contenidoTablas;
     @Column(name="pod")
     private String pod;
-    private String nombrefabrica;
     private String buprovalternos;
-    public String getBuprovalternos() {
+    private String responsableprovs;
+    public String getResponsableprovs() {
+		return responsableprovs;
+	}
+
+	public void setResponsableprovs(String responsableprovs) {
+		this.responsableprovs = responsableprovs;
+	}
+
+	public String getBuprovalternos() {
 		return buprovalternos;
 	}
 
 	public void setBuprovalternos(String buprovalternos) {
 		this.buprovalternos = buprovalternos;
 	}
-    
+
+	private String nombrefabrica;
 	public String getNombrefabrica() {
 		return nombrefabrica;
 	}

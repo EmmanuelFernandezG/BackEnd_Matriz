@@ -1,5 +1,6 @@
 package com.back.cd.back.cd.Controller;
 
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -38,7 +39,13 @@ public class Matriz_Cd_Controller {
 	public List<Matriz_Control_Documental_Modelo> lista18Meses() {
 		return matriz_cd_Repositorio.BuscarU18meses();
 	}
-
+	
+	@GetMapping("/matrizcd18test")
+	public List<Matriz_Control_Documental_Modelo> lista18Mesestest() {
+	    LocalDateTime hace18Meses = LocalDateTime.now().minusMonths(18);
+	    return matriz_cd_Repositorio.buscarDesdeFecha(hace18Meses);
+	}
+	
 	@GetMapping("/matrizcd6")
 	public List<Matriz_Control_Documental_Modelo> lista6Meses() {
 		return matriz_cd_Repositorio.BuscarU6meses();

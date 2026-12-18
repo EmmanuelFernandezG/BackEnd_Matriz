@@ -1,5 +1,6 @@
 package com.back.cd.back.cd.Modelo.Repositorio;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -48,5 +49,8 @@ public interface Matriz_cd_Repositorio extends JpaRepository<Matriz_Control_Docu
 			+"	SELECT * FROM matriz_cd.matrizcd WHERE fecha_de_recepcion >= NOW() - INTERVAL 6 MONTH",
 				nativeQuery = true)
 		List<Matriz_Control_Documental_Modelo> BuscarU6meses();
-
+		
+		@Query(value = "SELECT * FROM matriz_cd.matrizcd WHERE fecha_de_recepcion >= :fechaLimite",
+		           nativeQuery = true)
+		    List<Matriz_Control_Documental_Modelo> buscarDesdeFecha(@Param("fechaLimite") LocalDateTime fechaLimite);
 }
